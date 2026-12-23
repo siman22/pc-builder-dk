@@ -1,0 +1,17 @@
+[
+  {
+    "id": "extra-viper-venom-6000c30-2x16",
+    "category": "RAM",
+    "name": "Patriot Viper Venom Black DDR5-6000 CL30 32GB (2x16GB)",
+    "speed": 6000,
+    "ram_type": "DDR5",
+    "form_factor": "288-pin DIMM",
+    "modules": {
+      "quantity": 2,
+      "capacity_gb": 16
+    },
+    "cas_latency": 30,
+    "height": null,
+    "source": "https://www.proshop.dk/RAM/Patriot-Viper-Venom-DDR5-6000-32GB-CL30-Dual-Channel-2-pcs-AMD-EXPO-Intel-XMP-Sort/3313915"
+  }
+]

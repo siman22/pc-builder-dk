@@ -1,0 +1,18 @@
+{
+  "note": "Demo PC. Case identified from photos as very likely a Phanteks Eclipse P350X.",
+  "CPU": "e88d12fe-6384-4d97-befc-3a0ec16a9e5b",
+  "Motherboard": "3fad93d5-8a93-4fe2-8c1b-d2c7d354b563",
+  "GPU": "bd3e1d44-97d6-4679-8e43-829730a90f18",
+  "PSU": "59e2cdaa-7d80-498f-b659-87c5e268efaa",
+  "CPUCooler": "f25ed339-c1b9-4bac-b918-b69d7c990867",
+  "PCCase": "c8c1124e-da71-499e-b5c4-9b4834a7f9c8",
+  "RAM": [{"id": "owned-ram", "category": "RAM", "name": "Kingston HyperX KHX3600C17D4/8GX, 2 x 8 GB",
+           "speed": 3600, "ram_type": "DDR4", "modules": {"quantity": 2, "capacity_gb": 8},
+           "cas_latency": 17, "height": null, "owned": true}],
+  "Storage": [
+    {"id": "owned-250", "category": "Storage", "name": "CS1030 250 GB", "capacity": 250,
+     "form_factor": "M.2-2280", "interface": "M.2 PCIe 3.0 x4", "nvme": true, "owned": true, "holds_windows": true},
+    {"id": "owned-500", "category": "Storage", "name": "PNY CS3030 500 GB", "capacity": 500,
+     "form_factor": "M.2-2280", "interface": "M.2 PCIe 3.0 x4", "nvme": true, "owned": true}
+  ]
+}

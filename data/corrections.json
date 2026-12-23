@@ -1,0 +1,97 @@
+{
+  "remove": {
+    "0e1d710b-c5e2-4ec3-beb8-a65102b7cdc6": "Duplicate Corsair CV650 with no CPU or GPU power connectors",
+    "16a897dc-04a5-4fad-8c33-2ef154f84209": "Duplicate ASRock B450 Pro4 with four PCIe 4.0 M.2 slots; ASRock lists two PCIe 3.0 slots"
+  },
+  "fix": [
+    {
+      "name_contains": "Phanteks Eclipse P350X",
+      "category": "PCCase",
+      "set": {
+        "max_video_card_length": 400,
+        "max_cpu_cooler_height": 160
+      },
+      "source": "Phanteks P350X manual, as quoted in web search results"
+    },
+    {
+      "name_contains": "FROZN A620 PRO SE",
+      "category": "CPUCooler",
+      "set": {
+        "ram_clearance": 40,
+        "watts": 260
+      },
+      "source": "RAM clearance: https://www.newegg.com/p/2S7-04MF-00307. Watts: https://www.pccasegear.com/products/70774"
+    },
+    {
+      "name_contains": "Ripjaws V",
+      "category": "RAM",
+      "ram_type": "DDR4",
+      "set": {
+        "height": 42
+      },
+      "source": "Retailer listings (clove.co.uk); some other sites disagree"
+    },
+    {
+      "name_contains": "Trident Z RGB",
+      "category": "RAM",
+      "ram_type": "DDR4",
+      "set": {
+        "height": 44
+      },
+      "source": "OpenDB record 9c781d3f for the same series"
+    },
+    {
+      "name_contains": "Kingston FURY Beast Black DDR4",
+      "category": "RAM",
+      "ram_type": "DDR4",
+      "set": {
+        "height": 34.1
+      },
+      "source": "Kingston FURY Beast DDR4 height, as quoted in buying guides"
+    },
+    {
+      "name_contains": "Corsair RM750x (2024)",
+      "category": "PSU",
+      "set": {
+        "connectors": {
+          "eps_8_pin": 2,
+          "pcie_6_plus_2_pin": 3,
+          "pcie_12vhpwr": 1
+        }
+      },
+      "source": "https://www.proshop.dk/Stroemforsyning/Corsair-RM750x-2024-Stroemforsyning-750-Watt-140-mm-ATX-31-80-Plus-Gold-certified/3261868"
+    },
+    {
+      "name_contains": "be quiet! Pure Power 12 Black 750W",
+      "category": "PSU",
+      "set": {
+        "connectors": {
+          "eps_8_pin": 2,
+          "pcie_6_plus_2_pin": 3,
+          "pcie_12vhpwr": 1
+        }
+      },
+      "source": "https://www.proshop.dk/Stroemforsyning/be-quiet-PURE-POWER-12-750W-Stroemforsyning-750-Watt-120-mm-ATX-31-80-Plus-Gold-certified/3317051"
+    },
+    {
+      "name_contains": "SeaSonic Focus GX V4 ATX 3 (2024) 750W",
+      "category": "PSU",
+      "set": {
+        "connectors": {
+          "eps_8_pin": 2,
+          "pcie_6_plus_2_pin": 2,
+          "pcie_12vhpwr": 1
+        }
+      },
+      "source": "https://www.proshop.dk/Stroemforsyning/Seasonic-FOCUS-GX-750-Stroemforsyning-750-Watt-135-mm-ATX-31-80-Plus-Gold-certified/3317261"
+    },
+    {
+      "category": "PSU",
+      "name_contains": "CV Series CV650",
+      "set": {
+        "name": "Corsair CV650 650W Non-Modular 80+ Bronze"
+      },
+      "source": "Name only: the brand was missing, so a search for Corsair did not find it."
+    }
+  ]
+}

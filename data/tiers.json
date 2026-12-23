@@ -1,0 +1,16 @@
+{
+  "note": "Rough 0-100 scores used only to rank parts. They are judgement calls, not benchmark results. Edit them if you have better numbers.",
+  "GPU": {
+    "Arc B570": {"gaming": 38, "ai": 35}, "Arc B580": {"gaming": 45, "ai": 45},
+    "RTX 5060 Ti 8": {"gaming": 55, "ai": 38}, "RTX 5060 Ti 16": {"gaming": 60, "ai": 80},
+    "RTX 5060": {"gaming": 48, "ai": 35}, "RTX 5070": {"gaming": 78, "ai": 72},
+    "RX 9060 XT 8": {"gaming": 48, "ai": 28}, "RX 9060 XT 16": {"gaming": 57, "ai": 60},
+    "RX 9070 XT": {"gaming": 95, "ai": 75}
+  },
+  "CPU": {
+    "5500": {"gaming": 40, "work": 22}, "5600X": {"gaming": 52, "work": 26}, "5700X": {"gaming": 55, "work": 33},
+    "5800X": {"gaming": 57, "work": 36}, "5800X3D": {"gaming": 78, "work": 35}, "5950X": {"gaming": 58, "work": 62},
+    "7600X": {"gaming": 70, "work": 34}, "9600X": {"gaming": 76, "work": 38}, "7800X3D": {"gaming": 95, "work": 42},
+    "9800X3D": {"gaming": 100, "work": 53}, "9900X": {"gaming": 78, "work": 75}, "9950X": {"gaming": 80, "work": 100}
+  }
+}

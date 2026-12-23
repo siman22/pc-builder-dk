@@ -1,0 +1,185 @@
+"""All text shown to the user, in English and Danish."""
+
+# key: (English, Danish)
+T = {
+    # --- rule results
+    "cpu_socket_fail": ("CPU is {cpu}, but the motherboard is {board}", "Processoren er {cpu}, men bundkortet er {board}"),
+    "cpu_known_good": ("CPU already runs on this motherboard", "Processoren kører allerede på dette bundkort"),
+    "cpu_ok": ("CPU and motherboard fit together ({socket})", "Processor og bundkort passer sammen ({socket})"),
+    "cpu_bios": ("CPU fits ({socket}), but an older motherboard may need a BIOS update first. Check the motherboard's CPU list", "Processoren passer ({socket}), men et ældre bundkort kan kræve en BIOS-opdatering først. Tjek bundkortets CPU-liste"),
+    "cpu_unknown": ("CPU socket matches ({socket}), but check the motherboard's CPU list and BIOS version", "Soklen passer ({socket}), men tjek bundkortets CPU-liste og BIOS-version"),
+    "ram_type_fail": ("The motherboard needs {board} RAM", "Bundkortet kræver {board}-RAM"),
+    "ram_slots_fail": ("{sticks} RAM sticks, but only {slots} slots", "{sticks} RAM-moduler, men kun {slots} pladser"),
+    "ram_max_fail": ("{gb} GB RAM, but the motherboard takes {max} GB", "{gb} GB RAM, men bundkortet kan højst have {max} GB"),
+    "ram_mixed": ("{gb} GB RAM from two different kits: usually works, but may need a lower speed than advertised", "{gb} GB RAM fra to forskellige sæt: virker normalt, men kan kræve lavere hastighed end angivet"),
+    "ram_ok": ("{gb} GB {type} RAM in {sticks} of {slots} slots", "{gb} GB {type}-RAM i {sticks} af {slots} pladser"),
+    "cooler_socket_ok": ("Cooler fits {socket}", "Køleren passer til {socket}"),
+    "cooler_socket_fail": ("Cooler does not fit {socket}", "Køleren passer ikke til {socket}"),
+    "cooling_ok": ("Cooler can handle the CPU (up to {peak} W)", "Køleren kan klare processoren (op til {peak} W)"),
+    "cooling_unknown": ("CPU can use {peak} W. Check that the cooler is rated for it", "Processoren kan bruge {peak} W. Tjek at køleren er beregnet til det"),
+    "cooling_fail": ("CPU can use {peak} W, but the cooler is rated for {rating} W", "Processoren kan bruge {peak} W, men køleren er beregnet til {rating} W"),
+    "radiator": ("Liquid cooler: check that the radiator fits the case", "Vandkøler: tjek at radiatoren passer i kabinettet"),
+    "cooler_height_ok": ("Cooler is {size} mm tall, the case has room for {limit} mm", "Køleren er {size} mm høj, kabinettet har plads til {limit} mm"),
+    "cooler_height_fail": ("Cooler is {size} mm tall, but the case only has room for {limit} mm", "Køleren er {size} mm høj, men kabinettet har kun plads til {limit} mm"),
+    "cooler_height_no_size": ("Cooler height is missing from the data. Check it", "Kølerens højde mangler i dataene. Tjek den"),
+    "cooler_height_no_limit": ("Cooler is {size} mm tall, but the case's limit is missing from the data. Check it", "Køleren er {size} mm høj, men kabinettets grænse mangler i dataene. Tjek den"),
+    "ram_height_unchanged": ("RAM clearance under the cooler is unchanged", "Pladsen til RAM under køleren er uændret"),
+    "ram_height_unknown": ("RAM height under the cooler is missing from the data. Check it before buying", "Oplysninger om RAM-højde under køleren mangler. Tjek det før køb"),
+    "ram_height_ok": ("RAM is {height} mm tall, {clearance} mm fits under the cooler", "RAM er {height} mm høj, der er {clearance} mm under køleren"),
+    "ram_height_no_limit": ("RAM is {height} mm tall, so the cooler's fan must be raised, and the case's height limit is missing", "RAM er {height} mm høj, så kølerens blæser skal hæves, og kabinettets højdegrænse mangler"),
+    "ram_height_raise": ("RAM is {height} mm tall: raise the cooler's front fan {raise} mm (total {total} mm, case limit {limit} mm)", "RAM er {height} mm høj: hæv kølerens forreste blæser {raise} mm (i alt {total} mm, kabinettets grænse er {limit} mm)"),
+    "ram_height_fail": ("RAM is {height} mm tall: raising the fan makes the cooler {total} mm, but the case limit is {limit} mm", "RAM er {height} mm høj: med hævet blæser bliver køleren {total} mm, men kabinettets grænse er {limit} mm"),
+    "gpu_none": ("No separate graphics card", "Intet separat grafikkort"),
+    "gpu_length_ok": ("Graphics card is {size} mm long, the case has room for {limit} mm", "Grafikkortet er {size} mm langt, kabinettet har plads til {limit} mm"),
+    "gpu_length_fail": ("Graphics card is {size} mm long, but the case only has room for {limit} mm", "Grafikkortet er {size} mm langt, men kabinettet har kun plads til {limit} mm"),
+    "gpu_length_no_size": ("Graphics card length is missing from the data. Check it", "Grafikkortets længde mangler i dataene. Tjek den"),
+    "gpu_length_no_limit": ("Graphics card is {size} mm long, but the case's limit is missing from the data. Check it", "Grafikkortet er {size} mm langt, men kabinettets grænse mangler i dataene. Tjek den"),
+    "board_size_ok": ("{size} motherboard fits the case", "{size}-bundkort passer i kabinettet"),
+    "board_size_fail": ("{size} motherboard does not fit the case ({allowed})", "{size}-bundkort passer ikke i kabinettet ({allowed})"),
+    "display_gpu": ("The graphics card gives a picture", "Grafikkortet giver billede"),
+    "display_igpu": ("The CPU has built-in graphics", "Processoren har indbygget grafik"),
+    "display_fail": ("The CPU has no built-in graphics, so a graphics card is needed", "Processoren har ingen indbygget grafik, så et grafikkort er nødvendigt"),
+    "gpu_12v_ok": ("Power supply has the 12V connector the graphics card uses", "Strømforsyningen har det 12V-stik, grafikkortet bruger"),
+    "gpu_12v_unknown": ("Graphics card uses a 12V connector. Check for a cable or adapter", "Grafikkortet bruger et 12V-stik. Tjek om der er kabel eller adapter"),
+    "gpu_power_unknown": ("Graphics card power connectors are missing from the data. Check them", "Oplysninger om strømstik til grafikkortet mangler. Tjek dem"),
+    "gpu_power_ok": ("Graphics card needs {need} x 8-pin power, the power supply has {have}", "Grafikkortet kræver {need} x 8-pin strøm, strømforsyningen har {have}"),
+    "gpu_power_fail": ("Graphics card needs {need} x 8-pin power, but the power supply has {have}", "Grafikkortet kræver {need} x 8-pin strøm, men strømforsyningen har {have}"),
+    "watt_unknown": ("Power use is missing from the data. Check it", "Strømforbruget mangler i dataene. Tjek det"),
+    "watt_ok": ("Needs about {need} W including headroom, the power supply gives {have} W", "Kræver ca. {need} W inkl. margen, strømforsyningen giver {have} W"),
+    "watt_fail": ("Needs about {need} W including headroom, but the power supply gives {have} W", "Kræver ca. {need} W inkl. margen, men strømforsyningen giver {have} W"),
+    "m2_unknown": ("Number of M.2 slots is missing from the data. Check it", "Antallet af M.2-pladser mangler i dataene. Tjek det"),
+    "m2_ok": ("{drives} M.2 drives in {slots} slots", "{drives} M.2-drev i {slots} pladser"),
+    "m2_fail": ("{drives} M.2 drives, but only {slots} slots", "{drives} M.2-drev, men kun {slots} pladser"),
+    "windows_drive": ("The drive being replaced holds Windows: back up, then clone it or reinstall Windows", "Drevet, der udskiftes, indeholder Windows: tag backup, og klon det eller geninstallér Windows"),
+    "already_works": ("Already works together in your PC: {parts}", "Virker allerede sammen i din pc: {parts}"),
+    "worst_ok": ("True for every version we know. The most demanding one:", "Gælder alle versioner, vi kender. Den mest krævende:"),
+    "worst_depends": ("Depends on your exact model. For the most demanding version:", "Afhænger af din præcise model. For den mest krævende version:"),
+    # --- loosely named parts
+    "ph_CPU": ("e.g. 5700x", "f.eks. 5700x"), "ph_Motherboard": ("e.g. b450", "f.eks. b450"),
+    "ph_RAM": ("e.g. 16gb ddr4 3600", "f.eks. 16gb ddr4 3600"), "ph_GPU": ("e.g. 9060 xt 16gb", "f.eks. 9060 xt 16gb"),
+    "ph_CPUCooler": ("e.g. frozn a620", "f.eks. frozn a620"), "ph_Storage": ("e.g. 500gb nvme", "f.eks. 500gb nvme"),
+    "ph_PSU": ("e.g. 650w", "f.eks. 650w"), "ph_PCCase": ("e.g. phanteks p350x", "f.eks. phanteks p350x"),
+    "type_help": ("Write what you know. You do not need the brand.", "Skriv det, du ved. Du behøver ikke kende mærket."),
+    "no_match": ("No match. Try fewer words, or check the spelling.", "Intet fundet. Prøv færre ord, eller tjek stavningen."),
+    "too_many": ("That matches {n} different types. Add more detail.", "Det passer på {n} forskellige typer. Skriv lidt mere."),
+    "which_kind": ("Which of these is it?", "Hvilken af disse er det?"),
+    "exact": ("Exact version, if you know it", "Præcis version, hvis du kender den"),
+    "not_sure": ("I don't know ({n} possible)", "Det ved jeg ikke ({n} mulige)"),
+    "any": ("{name}, exact model unknown", "{name}, præcis model ukendt"),
+    "Air": ("Air cooler", "Luftkøler"), "Liquid": ("Liquid cooler", "Vandkøler"), "Case": ("Case", "Kabinet"),
+    "span_GPU": ("These cards are {low} to {high} mm long.", "Disse kort er {low} til {high} mm lange."),
+    "span_PCCase": ("These cases have room for graphics cards of {low} to {high} mm.", "Disse kabinetter har plads til grafikkort på {low} til {high} mm."),
+    "span_CPUCooler": ("These coolers are {low} to {high} mm tall.", "Disse kølere er {low} til {high} mm høje."),
+    "planned": ("We plan for the most demanding version.", "Vi planlægger efter den mest krævende version."),
+    "loose_title": ("**These suggestions are less certain,** because the exact model is unknown for:", "**Forslagene er mindre sikre,** fordi den præcise model er ukendt for:"),
+    "loose_limits": ("Checks use the most demanding version in our data. Missing measurements are skipped, and your version may not be in the data at all. Find the exact model before you buy anything that must fit it.",
+                     "Tjekkene bruger den mest krævende version i vores data. Manglende mål springes over, og din version er måske slet ikke med. Find den præcise model, før du køber noget, der skal passe til den."),
+    "find_CPU": ("Task Manager, Performance, CPU", "Jobliste, Ydeevne, CPU"),
+    "find_Motherboard": ("search for System Information in Windows and read BaseBoard Product", "søg efter Systemoplysninger i Windows, og find linjen om bundkortets produktnavn"),
+    "find_RAM": ("read the label on the RAM stick", "læs mærkaten på RAM-modulet"),
+    "find_GPU": ("read the sticker on the card, or measure its length", "læs mærkaten på kortet, eller mål længden"),
+    "find_CPUCooler": ("measure its height from the CPU to the top", "mål højden fra processoren til toppen"),
+    "find_Storage": ("Task Manager, Performance, Disk", "Jobliste, Ydeevne, Disk"),
+    "find_PSU": ("read the label on its side and count the graphics card plugs", "læs mærkaten på siden, og tæl stikkene til grafikkort"),
+    "find_PCCase": ("measure the space for the graphics card and cooler", "mål pladsen til grafikkort og køler"),
+    # --- part types, uses, labels
+    "CPU": ("Processor (CPU)", "Processor (CPU)"), "Motherboard": ("Motherboard", "Bundkort"), "RAM": ("RAM", "RAM"),
+    "GPU": ("Graphics card (GPU)", "Grafikkort (GPU)"), "CPUCooler": ("CPU cooler", "CPU-køler"),
+    "Storage": ("Storage (SSD)", "Lagring (SSD)"), "PSU": ("Power supply", "Strømforsyning"), "PCCase": ("Case", "Kabinet"),
+    "gaming": ("Gaming", "Gaming"), "video": ("Video editing", "Videoredigering"), "coding": ("Coding and development", "Programmering og udvikling"),
+    "ai": ("Running AI models", "Køre AI-modeller"), "everyday": ("Everyday use and office work", "Hverdagsbrug og kontorarbejde"),
+    "recommended": ("Recommended", "Anbefalet"), "cheapest": ("Cheapest", "Billigst"),
+    "strongest": ("Strongest", "Stærkest"), "alternative": ("Alternative", "Alternativ"),
+    "in stock": ("In stock", "På lager"), "remote stock": ("Remote stock", "Fjernlager"),
+    "order item": ("Ordered from supplier, longer delivery", "Bestillingsvare, længere levering"),
+    "stock not seen": ("Check stock", "Tjek lagerstatus"),
+    "ok": ("Fits", "Passer"), "warn": ("Note", "Bemærk"), "unknown": ("Check this", "Tjek dette"), "fail": ("Does not fit", "Passer ikke"),
+    "add": ("Add", "Tilføj"), "replace": ("Replace with", "Udskift med"),
+    # --- bullets written by code
+    "b_CPU": ("{cores} cores and {l3} MB cache", "{cores} kerner og {l3} MB cache"),
+    "b_x3d": ("Large 3D V-Cache, which mainly helps in games", "Stor 3D V-Cache, som især hjælper i spil"),
+    "b_am4": ("Uses the older AM4 socket: cheaper RAM, but few future CPU upgrades", "Bruger den ældre AM4-sokkel: billigere RAM, men få fremtidige CPU-opgraderinger"),
+    "b_am5": ("Uses the newer AM5 socket: room for later CPU upgrades, but DDR5 RAM is expensive", "Bruger den nyere AM5-sokkel: plads til senere CPU-opgraderinger, men DDR5-RAM er dyr"),
+    "b_board": ("{chipset}, {size}, {slots} RAM slots and {m2} M.2 slots", "{chipset}, {size}, {slots} RAM-pladser og {m2} M.2-pladser"),
+    "b_ram": ("{gb} GB {type} at {speed} MT/s, CL{cl}", "{gb} GB {type} ved {speed} MT/s, CL{cl}"),
+    "b_ram16": ("16 GB is modest today: 32 GB gives more room", "16 GB er beskedent i dag: 32 GB giver mere plads"),
+    "b_ram32": ("32 GB is comfortable for games and heavy programs", "32 GB er rigeligt til spil og tunge programmer"),
+    "b_gpu": ("{memory} GB graphics memory", "{memory} GB grafikhukommelse"),
+    "b_gpu8": ("8 GB can be tight in new games and limits which AI models fit", "8 GB kan være stramt i nye spil og begrænser, hvilke AI-modeller der er plads til"),
+    "b_gpu16": ("Plenty of memory for high texture settings and mid-size AI models", "God plads til høje teksturindstillinger og mellemstore AI-modeller"),
+    "b_nogpu": ("Uses the graphics built into the CPU: free and quiet, but not for demanding games", "Bruger processorens indbyggede grafik: gratis og stille, men ikke til krævende spil"),
+    "b_size": ("{length} mm long and up to {tdp} W", "{length} mm langt og op til {tdp} W"),
+    "b_cooler": ("{height} mm tall air cooler", "{height} mm høj luftkøler"),
+    "b_storage": ("{capacity} GB, {interface}", "{capacity} GB, {interface}"),
+    "b_storage_small": ("500 GB fills up quickly with modern games", "500 GB bliver hurtigt fyldt med moderne spil"),
+    "b_psu": ("{watt} W, {rating}, {modular}", "{watt} W, {rating}, {modular}"),
+    "b_case": ("Room for a {gpu} mm graphics card and a {cooler} mm cooler", "Plads til et grafikkort på {gpu} mm og en køler på {cooler} mm"),
+    "b_left": ("Leaves {left} kr. of your budget once the PC is complete", "Efterlader {left} kr. af budgettet, når pc'en er færdig"),
+    "b_dearer": ("Costs {diff} kr. more than the cheapest option here", "Koster {diff} kr. mere end den billigste mulighed her"),
+    "b_fits": ("Brings no new warnings", "Giver ingen nye advarsler"),
+    # --- site
+    "title": ("PC builder for Denmark", "Pc-bygger til Danmark"),
+    "tagline": ("Parts that fit together, at prices from Danish shops.", "Dele der passer sammen, til priser fra danske butikker."),
+    "how": ("Compatibility, prices and budget are calculated from data, never by AI.", "Kompatibilitet, priser og budget beregnes ud fra data, aldrig af AI."),
+    "mode": ("What do you want to do?", "Hvad vil du?"),
+    "mode_build": ("Build a PC", "Byg en pc"), "mode_upgrade": ("Upgrade my PC", "Opgradér min pc"),
+    "describe": ("Describe what you need (optional)", "Beskriv dit behov (valgfrit)"),
+    "describe_ph": ("For example: I have 9,000 kr. and mostly play games in 1440p", "For eksempel: Jeg har 9.000 kr. og spiller mest i 1440p"),
+    "read": ("Fill in with AI", "Udfyld med AI"),
+    "read_ok": ("Filled in below. Check that it is right.", "Udfyldt nedenfor. Tjek at det er rigtigt."),
+    "use": ("Main use", "Primær brug"), "budget": ("Budget in kr.", "Budget i kr."),
+    "own": ("Parts you already have or can get at a discount", "Dele du allerede har eller kan få med rabat"),
+    "own_help": ("The PC is built around these.", "Pc'en bygges op omkring dem."),
+    "pays": ("What you pay for it (0 if you own it)", "Hvad du betaler for den (0 hvis du ejer den)"),
+    "drives": ("Number of drives", "Antal drev"), "drive": ("Drive {n}", "Drev {n}"), "windows": ("Which drive holds Windows?", "Hvilket drev indeholder Windows?"),
+    "example": ("Use the example PC", "Brug eksempel-pc'en"), "example_help": ("Ryzen 7 5700X, RX 9060 XT and 16 GB RAM", "Ryzen 7 5700X, RX 9060 XT og 16 GB RAM"),
+    "missing_own": ("Choose all your parts first. Missing: {parts}", "Vælg alle dine dele først. Mangler: {parts}"),
+    "pc_conflict": ("The parts you chose do not fit together. Check them:", "De valgte dele passer ikke sammen. Tjek dem:"),
+    "start": ("Start", "Start"), "back": ("Undo last choice", "Fortryd sidste valg"), "restart": ("Start over", "Start forfra"),
+    "finish": ("Complete the rest for me", "Vælg resten for mig"), "choose": ("Choose", "Vælg"), "see": ("See this upgrade", "Se denne opgradering"),
+    "step": ("Step {n} of {total}: {part}", "Trin {n} af {total}: {part}"),
+    "spent": ("Chosen so far: {spent} of {budget} kr.", "Valgt indtil nu: {spent} af {budget} kr."),
+    "none_fit": ("No complete PC fits this budget with the parts and prices we have. Try a higher budget or a different use.", "Ingen komplet pc passer til budgettet med de dele og priser, vi har. Prøv et højere budget eller en anden brug."),
+    "cheapest_pc": ("The cheapest complete PC we can make from these choices is about {price}", "Den billigste komplette pc, vi kan lave ud fra dine valg, koster ca. {price}"),
+    "no_upgrade": ("No upgrade is worth buying within this budget with the parts we have. Keeping your PC as it is may be the best choice.", "Ingen opgradering er værd at købe inden for budgettet med de dele, vi har. Det bedste kan være at beholde pc'en, som den er."),
+    "working": ("Checking which parts fit...", "Tjekker hvilke dele der passer..."),
+    "no_gpu": ("No graphics card", "Intet grafikkort"), "shop": ("See at {shop}", "Se hos {shop}"),
+    "result": ("Your PC", "Din pc"), "result_up": ("Your upgrade", "Din opgradering"),
+    "total": ("Total", "I alt"), "left": ("Left of budget", "Tilbage af budgettet"),
+    "owned": ("Already have", "Har allerede"), "part": ("Part", "Del"), "price": ("Price", "Pris"), "product": ("Product", "Produkt"), "link": ("Shop", "Butik"),
+    "checks": ("Compatibility", "Kompatibilitet"), "guide": ("Step-by-step guide", "Trin-for-trin-guide"),
+    "download": ("Download list and guide", "Hent liste og guide"),
+    "price_note": ("Prices checked {date}. Shipping is not included, and prices change: check the shop before buying.", "Priser tjekket {date}. Fragt er ikke inkluderet, og priser ændrer sig: tjek butikken før køb."),
+    "price_old": ("These prices are {days} days old.", "Disse priser er {days} dage gamle."),
+    "ai_on": ("Explanations are written by AI from the data shown.", "Forklaringerne er skrevet af AI ud fra de viste data."),
+    "ai_off": ("AI is off, so explanations are written by the app's rules.", "AI er slået fra, så forklaringerne er skrevet af appens regler."),
+    "ai_fail": ("AI could not be reached. Fill in the fields yourself.", "AI kunne ikke nås. Udfyld selv felterne."),
+    "source": ("Part data: BuildCores OpenDB (CC BY-NC-SA 4.0), with corrections.", "Data om dele: BuildCores OpenDB (CC BY-NC-SA 4.0), med rettelser."),
+    "rank_note": ("The ranking uses rough scores, not benchmarks.", "Rangeringen bruger grove point, ikke benchmarks."),
+}
+
+
+class _Show(dict):
+    def __missing__(self, key):
+        return "?"
+
+
+def t(key, lang, **values):
+    text = T[key][0 if lang == "en" else 1]
+    shown = {k: f"{v:g}" if isinstance(v, float) else v for k, v in values.items()}
+    return text.format_map(_Show(shown)) if values else text
+
+
+def message(result, lang):
+    """A rule result as text. Says so when it rests on a part whose exact model is unknown."""
+    values = {k: v for k, v in result[2].items() if k != "worst"}
+    if "parts" in values:
+        values["parts"] = ", ".join(t(p, lang) for p in values["parts"])
+    text = t(result[1], lang, **values)
+    worst = result[2].get("worst")
+    return f"{t('worst_' + worst, lang)} {text}" if worst else text
+
+
+def kr(amount, lang):
+    text = f"{round(amount):,}"
+    return (text.replace(",", ".") if lang == "da" else text) + " kr."
