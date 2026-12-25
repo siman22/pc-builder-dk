@@ -8,7 +8,7 @@ I want to upgrade my PC, and I would like to reuse some of the parts I already h
 
 Existing tools solve parts of this. PriceRunner compares Danish prices but does not know whether parts fit together. PCPartPicker checks compatibility and has a Danish version, but some parts have no Danish price, and it leaves the choice of parts to the user. A chatbot will happily recommend a full build, but I cannot tell whether its prices and compatibility claims are true.
 
-I will build a web app that combines the three: it gives advice like a chatbot, but takes its prices and compatibility checks from data.
+I will build a web app that combines the three: it gives advice like a chatbot, but takes its prices and compatibility checks from data. A first version of the app is already running.
 
 ## What the app will do
 
@@ -30,7 +30,7 @@ The main design choice is what the AI is *not* allowed to do.
 
 Specifications will come from BuildCores OpenDB, an open database of PC components. It is incomplete: many cases, for example, have no maximum cooler height. When a measurement is missing, the app will say "unknown, check this" instead of assuming that the part fits.
 
-PriceRunner's terms do not allow scraping, so I will collect prices by hand for about 100–150 current parts. Each price will have a shop link and the date I checked it. The prices will therefore be real but not live.
+PriceRunner's terms do not allow scraping, so the app uses a fixed list of about 70 current parts with prices from Proshop, collected with help from an AI assistant. Each price has a shop link and the date it was checked. The prices are therefore real but not live.
 
 The app will be built in Python with Streamlit and hosted online, so nobody has to install anything. The user can switch between English and Danish. Prices are in kroner and from Danish shops in both languages.
 
